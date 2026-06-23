@@ -1,24 +1,30 @@
 # Corkkam Digital website
 
-Independent Vite + React + TypeScript site for Corkkam Digital.
+Independent Next.js 16 (App Router) + React + TypeScript site for Corkkam Digital, using Bun.
 
 ## Run locally
 
 ```bash
-npm install
-npm run dev
+bun install
+bun run dev
 ```
+
+The dev server runs at http://localhost:3000.
 
 ## Build for deployment
 
 ```bash
-npm run build
+bun run build
+bun run start
 ```
 
-The deployable static output is generated in `dist/`.
+## Project layout
+- `app/layout.tsx` — root layout and page metadata.
+- `app/page.tsx` — entry route rendering the site.
+- `app/globals.css` — global styles.
+- `src/App.tsx` — the page UI (client component).
 
 ## Before launch
-- why
 - Connect the form submission inside `ContactForm` in `src/App.tsx` to your preferred provider.
 - Confirm the public contact email in the footer.
 - Replace any access-status wording as products move from beta to launch.

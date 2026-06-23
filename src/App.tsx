@@ -369,7 +369,7 @@ function App() {
           variants={reveal}
         >
           <span className="section-index">01 / THE GAP WE CLOSE</span>
-          <h2>A demo can impress.<br />Production must endure.</h2>
+          <h2>A demo can impress.<br /><em>Production must endure.</em></h2>
           <p>
             Under real load, agents meet sensitive data, unpredictable users,
             edge cases, and rising token bills. That is where our work begins.

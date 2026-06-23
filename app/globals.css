@@ -165,6 +165,7 @@ nav {
   letter-spacing: -.075em;
 }
 .hero h1 em, .process-title em { color: var(--acid); font-style: normal; }
+.gap-intro h2 em { color: var(--acid); font-style: normal; font-weight: 700; }
 .hero-copy > p {
   max-width: 650px;
   margin: 0 auto;

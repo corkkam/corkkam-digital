@@ -1,7 +1,48 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+
+const CALENDLY_URL = "https://calendly.com/corkkam-info/30min";
+
+declare global {
+  interface Window {
+    Calendly?: {
+      initPopupWidget: (options: { url: string }) => void;
+    };
+  }
+}
+
+function useCalendly() {
+  useEffect(() => {
+    const cssId = "calendly-widget-css";
+    if (!document.getElementById(cssId)) {
+      const link = document.createElement("link");
+      link.id = cssId;
+      link.rel = "stylesheet";
+      link.href = "https://assets.calendly.com/assets/external/widget.css";
+      document.head.appendChild(link);
+    }
+
+    const scriptId = "calendly-widget-js";
+    if (!document.getElementById(scriptId)) {
+      const script = document.createElement("script");
+      script.id = scriptId;
+      script.src = "https://assets.calendly.com/assets/external/widget.js";
+      script.async = true;
+      document.body.appendChild(script);
+    }
+  }, []);
+}
+
+function openCalendly(event?: { preventDefault: () => void }) {
+  event?.preventDefault();
+  if (typeof window !== "undefined" && window.Calendly) {
+    window.Calendly.initPopupWidget({ url: CALENDLY_URL });
+  } else if (typeof window !== "undefined") {
+    window.open(CALENDLY_URL, "_blank", "noopener,noreferrer");
+  }
+}
 
 const services = [
   {
@@ -236,38 +277,13 @@ function ProductionLoop() {
 }
 
 function ContactForm() {
-  const [status, setStatus] = useState<"idle" | "loading" | "done">("idle");
-
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setStatus("loading");
-    await new Promise((resolve) => setTimeout(resolve, 700));
-    setStatus("done");
-  }
-
-  if (status === "done") {
-    return (
-      <div className="contact-success" role="status">
-        <i>✓</i>
-        <div>
-          <strong>Good first move.</strong>
-          <span>We’ll come back with a use case and a path to production.</span>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <form className="contact-form" onSubmit={submit}>
-      <label>
-        <span className="sr-only">Work email</span>
-        <input type="email" required placeholder="you@company.com" />
-      </label>
-      <button disabled={status === "loading"}>
-        {status === "loading" ? "Sending…" : "Book an assessment"}
+    <div className="contact-cta">
+      <button className="primary-button" type="button" onClick={openCalendly}>
+        Book your 30-minute assessment
         <Arrow />
       </button>
-    </form>
+    </div>
   );
 }
 
@@ -278,6 +294,7 @@ const reveal = {
 
 function App() {
   const reduceMotion = useReducedMotion();
+  useCalendly();
 
   return (
     <main>
@@ -288,7 +305,7 @@ function App() {
           <a href="#products">Agents</a>
           <a href="#process">Process</a>
         </div>
-        <a className="nav-button" href="#contact">Start a project <Arrow /></a>
+        <a className="nav-button" href={CALENDLY_URL} onClick={openCalendly}>Start a project <Arrow /></a>
       </nav>
 
       <section className="hero">
@@ -318,7 +335,7 @@ function App() {
               act, and keep getting better—without becoming another system to manage.
             </motion.p>
             <motion.div className="hero-actions" variants={reveal}>
-              <a className="primary-button" href="#contact">Find your first agent <Arrow /></a>
+              <a className="primary-button" href={CALENDLY_URL} onClick={openCalendly}>Find your first agent <Arrow /></a>
               <a className="text-button" href="#services">How we make it safe <span>↓</span></a>
             </motion.div>
             <motion.div className="hero-proof" variants={reveal}>
@@ -352,7 +369,7 @@ function App() {
           variants={reveal}
         >
           <span className="section-index">01 / THE GAP WE CLOSE</span>
-          <h2>A demo can impress.<br />Production must endure.</h2>
+          <h2>A demo can impress.<br /><em>Production must endure.</em></h2>
           <p>
             Under real load, agents meet sensitive data, unpredictable users,
             edge cases, and rising token bills. That is where our work begins.
@@ -566,7 +583,7 @@ function App() {
           <div>
             <span>CONTACT</span>
             <a href="mailto:hello@corkkamdigital.com">hello@corkkamdigital.com</a>
-            <a href="#contact">Book an assessment</a>
+            <a href={CALENDLY_URL} onClick={openCalendly}>Book an assessment</a>
           </div>
         </div>
         <div className="footer-bottom">
